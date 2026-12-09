@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SNSのひみつパトロール｜サイバー防犯体験</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- タイトル画面（モダン警察パトロール風） -->
+    <section id="screen-title" class="screen active">
+      <div class="title-hero">
+        <div class="top-bar">
+          <span></span>
+          <button id="btn-settings" class="icon-btn" aria-label="管理設定">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="hero-content">
+          <div class="police-emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="66" height="66">
+              <path d="M32 4 L54 12 V30 C54 45 44 55 32 60 C20 55 10 45 10 30 V12 Z" fill="#1e3a8a" stroke="#f59e0b" stroke-width="3.5"/>
+              <polygon points="32,16 36,26 47,26 38,33 41,44 32,37 23,44 26,33 17,26 28,26" fill="#fbbf24"/>
+            </svg>
+          </div>
+          <h1>SNSのひみつ<br>パトロール</h1>
+          <p class="subtitle">あぶない とうこうを みつけだそう！</p>
+        </div>
+      </div>
+
+      <div class="title-body">
+        <div class="level-buttons">
+          <button class="btn-level easy" data-level="easy">
+            <span class="lv-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <span class="lv-text">
+              <strong class="lv-head">かんたん</strong>
+              <span class="lv-sub">とうこう 15けん ／ あぶないもの 5つ</span>
+            </span>
+            <span class="lv-arrow">›</span>
+          </button>
+
+          <button class="btn-level normal" data-level="normal">
+            <span class="lv-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <span class="lv-text">
+              <strong class="lv-head">ふつう</strong>
+              <span class="lv-sub">とうこう 30けん ／ あぶないもの 8つ</span>
+            </span>
+            <span class="lv-arrow">›</span>
+          </button>
+
+          <button class="btn-level hard" data-level="hard">
+            <span class="lv-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </span>
+            <span class="lv-text">
+              <strong class="lv-head">むずかしい</strong>
+              <span class="lv-sub">投稿 30件 ／ 危険な投稿 10件</span>
+            </span>
+            <span class="lv-arrow">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- あそびかた画面 -->
+    <section id="screen-guide" class="screen">
+      <div class="guide-box">
+        <div class="guide-badge">ミッション</div>
+        <h2 id="guide-title">パトロールの やりかた</h2>
+        <ul id="guide-list" class="guide-list"></ul>
+        <button id="btn-start" class="btn-primary">パトロール スタート！</button>
+        <button id="btn-back-title" class="btn-sub">← タイトルに もどる</button>
+      </div>
+    </section>
+
+    <!-- プレイ画面（警察監視バー＋リアルSNSタイムライン） -->
+    <section id="screen-play" class="screen">
+      <header class="play-header">
+        <button id="btn-quit" class="hdr-btn">← もどる</button>
+        <div class="hdr-center">
+          <span id="hud-timer" class="hud-timer">05:00</span>
+          <span id="hud-found" class="hud-found">はっけん 0/5</span>
+        </div>
+        <button id="btn-hint" class="hdr-hint">💡 ヒント(3)</button>
+      </header>
+      <div id="cooldown-bar" class="cooldown-bar hidden">
+        つぎのチェックまで <span id="cooldown-sec">5</span>びょう（スクロールは できるよ）
+      </div>
+      <main id="timeline" class="timeline"></main>
+    </section>
+
+    <!-- リザルト＆デジタル認定証画面 -->
+    <section id="screen-result" class="screen">
+      <div class="certificate">
+        <div class="cert-ribbon">サイバーパトロール にんていしょう</div>
+        <h2 id="res-rank-title">サイバーポリス隊長</h2>
+        <div id="res-rank-badge" class="rank-badge">S</div>
+        <p class="cert-text">SNSのひみつを しっかり まもることが できました！</p>
+        <div class="cert-stats">
+          <div><span>みつけた数</span><strong id="res-found">5 / 5</strong></div>
+          <div><span>のこり時間</span><strong id="res-time">02:30</strong></div>
+          <div><span>スコア</span><strong id="res-score">100点</strong></div>
+        </div>
+        <p class="parent-note">📷 ぜひこの画面を記念撮影してください。ご家庭でも「投稿前の確認ポイント」を話し合ってみましょう。</p>
+      </div>
+      <button id="btn-retry" class="btn-primary">タイトルに もどる</button>
+    </section>
+  </div>
+
+  <!-- 解説・フィードバック用モーダル -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div id="modal-icon" class="modal-icon">🚨</div>
+      <h3 id="modal-title">はっけん！</h3>
+      <p id="modal-body"></p>
+      <button id="btn-modal-close" class="btn-primary">つぎへ</button>
+    </div>
+  </div>
+
+  <!-- 管理設定モーダル（スタッフ用・大きめトグルスイッチ対応） -->
+  <div id="modal-settings" class="modal hidden">
+    <div class="modal-card settings-card">
+      <h3>管理設定（スタッフ用）</h3>
+      <label class="setting-row">
+        <span>タップ後の待機時間（連打防止）</span>
+        <select id="set-cooldown">
+          <option value="3">3秒</option>
+          <option value="5" selected>5秒</option>
+          <option value="7">7秒</option>
+          <option value="10">10秒</option>
+        </select>
+      </label>
+      <label class="setting-row">
+        <span>効果音（サウンド）</span>
+        <span class="toggle-switch">
+          <input type="checkbox" id="set-sound" checked>
+          <span class="toggle-slider"></span>
+        </span>
+      </label>
+      <button id="btn-settings-close" class="btn-primary">設定を保存して閉じる</button>
+    </div>
+  </div>
+
+    <!-- 終了確認モーダル -->
+  <div id="modal-quit" class="modal hidden">
+    <div class="modal-card">
+      <h3>パトロールを おわりますか？</h3>
+      <p>いまの きろくは ほぞんされずに<br>タイトルへ もどります。</p>
+      <div class="modal-actions">
+        <button id="btn-quit-cancel" class="btn-outline">つづける</button>
+        <button id="btn-quit-ok" class="btn-danger">もどる</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
