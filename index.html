@@ -13,7 +13,7 @@
       <div class="title-hero">
         <div class="top-bar">
           <span></span>
-          <button id="btn-settings" class="icon-btn" aria-label="管理設定">
+          <button id="btn-settings" class="icon-btn" type="button" aria-label="管理設定">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
             </svg>
@@ -33,7 +33,7 @@
 
       <div class="title-body">
         <div class="level-buttons">
-          <button class="btn-level easy" data-level="easy">
+          <button class="btn-level easy" type="button" data-level="easy">
             <span class="lv-icon">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
@@ -46,7 +46,7 @@
             <span class="lv-arrow">›</span>
           </button>
 
-          <button class="btn-level normal" data-level="normal">
+          <button class="btn-level normal" type="button" data-level="normal">
             <span class="lv-icon">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -59,7 +59,7 @@
             <span class="lv-arrow">›</span>
           </button>
 
-          <button class="btn-level hard" data-level="hard">
+          <button class="btn-level hard" type="button" data-level="hard">
             <span class="lv-icon">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
@@ -81,20 +81,20 @@
         <div class="guide-badge">ミッション</div>
         <h2 id="guide-title">パトロールの やりかた</h2>
         <ul id="guide-list" class="guide-list"></ul>
-        <button id="btn-start" class="btn-primary">パトロール スタート！</button>
-        <button id="btn-back-title" class="btn-sub">← タイトルに もどる</button>
+        <button id="btn-start" class="btn-primary" type="button">パトロール スタート！</button>
+        <button id="btn-back-title" class="btn-sub" type="button">← タイトルに もどる</button>
       </div>
     </section>
 
     <!-- プレイ画面（警察監視バー＋リアルSNSタイムライン） -->
     <section id="screen-play" class="screen">
       <header class="play-header">
-        <button id="btn-quit" class="hdr-btn">← もどる</button>
+        <button id="btn-quit" class="hdr-btn" type="button">← もどる</button>
         <div class="hdr-center">
           <span id="hud-timer" class="hud-timer">05:00</span>
           <span id="hud-found" class="hud-found">はっけん 0/5</span>
         </div>
-        <button id="btn-hint" class="hdr-hint">💡 ヒント(3)</button>
+        <button id="btn-hint" class="hdr-hint" type="button">💡 ヒント(3)</button>
       </header>
       <div id="cooldown-bar" class="cooldown-bar hidden">
         つぎのチェックまで <span id="cooldown-sec">5</span>びょう（スクロールは できるよ）
@@ -115,8 +115,17 @@
           <div><span>スコア</span><strong id="res-score">100点</strong></div>
         </div>
         <p class="parent-note">📷 ぜひこの画面を記念撮影してください。ご家庭でも「投稿前の確認ポイント」を話し合ってみましょう。</p>
+
+        <div class="consult-box">
+          <div class="consult-title">📞 こまったとき・あやしい連絡の そうだんまどぐち</div>
+          <p class="consult-text">
+            ひとりで なやまず、おうちのひとや せんせいに そうだんしよう。<br>
+            <strong>警察相談専用電話：#9110</strong>（プッシュ回線・携帯電話）<br>
+            京都府警察 サイバー犯罪相談窓口（サイバー対策本部内）でも そうだんを うけつけています。
+          </p>
+        </div>
       </div>
-      <button id="btn-retry" class="btn-primary">タイトルに もどる</button>
+      <button id="btn-retry" class="btn-primary" type="button">タイトルに もどる</button>
     </section>
   </div>
 
@@ -126,7 +135,7 @@
       <div id="modal-icon" class="modal-icon">🚨</div>
       <h3 id="modal-title">はっけん！</h3>
       <p id="modal-body"></p>
-      <button id="btn-modal-close" class="btn-primary">つぎへ</button>
+      <button id="btn-modal-close" class="btn-primary" type="button">つぎへ</button>
     </div>
   </div>
 
@@ -137,10 +146,18 @@
       <label class="setting-row">
         <span>タップ後の待機時間（連打防止）</span>
         <select id="set-cooldown">
+          <option value="0">0秒</option>
           <option value="3">3秒</option>
           <option value="5" selected>5秒</option>
           <option value="7">7秒</option>
           <option value="10">10秒</option>
+        </select>
+      </label>
+      <label class="setting-row">
+        <span>文字サイズ</span>
+        <select id="set-font-size">
+          <option value="normal" selected>ふつう</option>
+          <option value="large">大きく</option>
         </select>
       </label>
       <label class="setting-row">
@@ -150,22 +167,21 @@
           <span class="toggle-slider"></span>
         </span>
       </label>
-      <button id="btn-settings-close" class="btn-primary">設定を保存して閉じる</button>
+      <button id="btn-settings-close" class="btn-primary" type="button">設定を保存して閉じる</button>
     </div>
   </div>
 
-    <!-- 終了確認モーダル -->
+  <!-- 終了確認モーダル -->
   <div id="modal-quit" class="modal hidden">
     <div class="modal-card">
       <h3>パトロールを おわりますか？</h3>
       <p>いまの きろくは ほぞんされずに<br>タイトルへ もどります。</p>
       <div class="modal-actions">
-        <button id="btn-quit-cancel" class="btn-outline">つづける</button>
-        <button id="btn-quit-ok" class="btn-danger">もどる</button>
+        <button id="btn-quit-cancel" class="btn-outline" type="button">つづける</button>
+        <button id="btn-quit-ok" class="btn-danger" type="button">もどる</button>
       </div>
     </div>
   </div>
-
 
   <script src="data.js"></script>
   <script src="app.js"></script>

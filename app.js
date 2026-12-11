@@ -1,6 +1,7 @@
 const state = {
   level: 'easy', posts: [], foundIds: new Set(),
   timeLeft: 300, hintsLeft: 3, cooldownSec: 5,
+  largeFont: false,
   inCooldown: false, soundOn: true, timerId: null, coolId: null
 };
 
@@ -31,6 +32,15 @@ function beep(type) {
   } catch (e) {}
 }
 
+function applyFontSize(isLarge) {
+  state.largeFont = Boolean(isLarge);
+  $('app').classList.toggle('large-font', state.largeFont);
+  const sel = $('set-font-size');
+  if (sel) {
+    sel.value = state.largeFont ? 'large' : 'normal';
+  }
+}
+
 function showGuide(level) {
   state.level = level;
   const conf = GAME_DATA[level];
@@ -40,12 +50,12 @@ function showGuide(level) {
     <li>📱 タイムラインを <strong>スクロール</strong> して投稿を確認しよう。</li>
     <li>⚠️ 個人情報や危険につながる <strong>写真の場所</strong> や <strong>文章</strong> をタップして通報しよう。</li>
     <li>✅ 安全な投稿も混ざっているよ。見極めよう！</li>
-    <li>⏱️ 制限時間は <strong>5分</strong>。タップ後は少し待機時間があるよ。</li>
+    <li>⏱️ 制限時間は <strong>5分</strong>。管理設定から待機時間や文字サイズも変えられるよ。</li>
   ` : `
     <li>📱 タイムラインを <strong>スライド</strong> して とうこうを みていこう。</li>
     <li>⚠️ ひみつが バレちゃう <strong>しゃしんのばしょ</strong> や <strong>あぶないことば</strong> を タップしよう。</li>
     <li>✅ だいじょうぶな とうこうも まざっているよ！</li>
-    <li>⏱️ じかんは <strong>5ふん</strong>。タップしたあとは すこしまってから つぎをおしてね。</li>
+    <li>⏱️ じかんは <strong>5ふん</strong>。まちじかんや もじの おおきさも かえられるよ。</li>
   `;
   showScreen('guide');
 }
@@ -134,8 +144,8 @@ function handleTap(e, post, card) {
   const target = e.target.dataset.target;
 
   if (post.danger && ((post.hotspot && target === 'hotspot') || (!post.hotspot && target === 'phrase'))) {
+    card.classList.remove('hint-card');
     card.classList.add('checked-danger');
-    card.querySelectorAll('.hint-glow').forEach(el => el.classList.remove('hint-glow'));
     state.foundIds.add(post.id);
     beep('ok');
     updateHud();
@@ -157,6 +167,7 @@ function handleTap(e, post, card) {
 }
 
 function startCooldown() {
+  if (state.cooldownSec <= 0) return;
   state.inCooldown = true;
   let left = state.cooldownSec;
   $('cooldown-sec').textContent = left;
@@ -174,6 +185,7 @@ function startCooldown() {
   }, 1000);
 }
 
+// 答えを丸出しにせず「気づき」を与えるヒント
 function useHint() {
   if (state.hintsLeft <= 0) return;
   const remain = state.posts.find(p => p.danger && !state.foundIds.has(p.id));
@@ -182,10 +194,19 @@ function useHint() {
   $('btn-hint').textContent = `💡 ヒント(${state.hintsLeft})`;
   if (state.hintsLeft <= 0) $('btn-hint').disabled = true;
 
+  document.querySelectorAll('.post-card.hint-card').forEach(el => el.classList.remove('hint-card'));
   const card = document.querySelector(`.post-card[data-id="${remain.id}"]`);
-  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  const target = card.querySelector(remain.hotspot ? '.hotspot' : '.danger-phrase');
-  if (target) target.classList.add('hint-glow');
+  if (card) {
+    card.classList.add('hint-card');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  const clue = remain.hint || (remain.hotspot
+    ? '「' + remain.user + '」さんの しゃしんの なかに、まわりの じょうほうや ものが うつりこんでいないか さがしてみよう！'
+    : '「' + remain.user + '」さんの とうこうぶんの なかに、じぶんの じょうほうや 予定を かきすぎていないか さがしてみよう！');
+
+  beep('safe');
+  showModal('💡', 'パトロールの ヒント！', clue);
 }
 
 function showModal(icon, title, body, onClose) {
@@ -231,9 +252,15 @@ $('btn-quit-ok').onclick = () => {
   clearInterval(state.coolId);
   showScreen('title');
 };
-$('btn-settings').onclick = () => $('modal-settings').classList.remove('hidden');
+$('btn-settings').onclick = () => {
+  $('set-cooldown').value = String(state.cooldownSec);
+  $('set-font-size').value = state.largeFont ? 'large' : 'normal';
+  $('set-sound').checked = state.soundOn;
+  $('modal-settings').classList.remove('hidden');
+};
 $('btn-settings-close').onclick = () => {
   state.cooldownSec = Number($('set-cooldown').value);
+  applyFontSize($('set-font-size').value === 'large');
   state.soundOn = $('set-sound').checked;
   $('modal-settings').classList.add('hidden');
 };
